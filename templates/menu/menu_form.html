@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm p-4">
+            <div class="card-body">
+                <!-- Dynamically adapts page heading title context -->
+                <h3 class="fw-bold text-dark text-center mb-4 border-bottom pb-3">
+                    {% if object %}Modify Dish Parameters{% else %}Introduce New Culinary Entry{% endif %}
+                </h3>
+                
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger p-2 small">
+                            {% for error in form.non_field_errors %}
+                                <p class="mb-0">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <!-- Custom layout handling for the availability boolean checkbox block -->
+                        {% if field.field.widget.input_type == 'checkbox' %}
+                            <div class="form-check mb-4 mt-3">
+                                {{ field }}
+                                <label class="form-check-label fw-bold text-secondary ms-2" for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+                                {% if field.errors %}
+                                    <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <div class="mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label small fw-bold text-secondary">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.errors %}
+                                    <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                    <div class="d-flex gap-3 mt-4 pt-2">
+                        <a href="{% url 'menu:menu' %}" class="btn btn-outline-secondary w-50 py-2 fw-bold">Discard Changes</a>
+                        <button type="submit" class="btn btn-success w-50 py-2 fw-bold shadow-sm">Save to Database</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Restaurant Shivapriya - Pure Veg Kerala Style{% endblock %}</title>
+    
+    <!-- Local Offline Bootstrap Stylesheet -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    
+    <style>
+        body { 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            background-color: #f8f9fa; 
+        }
+        .main-content { 
+            flex: 1 0 auto; 
+        }
+        footer {
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar Layout Menu Area -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm" style="background-color: #198754 !important; padding: 1rem 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 1rem;">
+            <a class="navbar-brand fw-bold" href="#" style="color: #fff; text-decoration: none; font-weight: bold; font-size: 1.5rem;">Shivapriya</a>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="{% url 'menu:home' %}" style="color: #fff; text-decoration: none;">Home</a>
+                <a href="{% url 'menu:menu' %}" style="color: #fff; text-decoration: none;">Our Menu</a>
+                <a href="{% url 'menu:about' %}" style="color: #fff; text-decoration: none;">About Us</a>
+                <a href="{% url 'menu:contact' %}" style="color: #fff; text-decoration: none;">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dynamic Content Context Block -->
+    <div class="container my-5 main-content" style="width: 100%; max-width: 1140px; margin: 3rem auto; padding: 0 1rem;">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Universal Footer Component Block -->
+    <footer class="bg-dark text-white text-center py-4" style="background-color: #212529 !important; color: #fff !important; text-align: center; padding: 2rem 0; margin-top: auto;">
+        <div class="container">
+            <p class="mb-1" style="margin: 0 0 0.5rem 0;">&copy; 2026 Restaurant Shivapriya. All Rights Reserved.</p>
+            <small style="color: #6c757d;">Kannur, Kerala | Phone: +91 9999999999</small>
+        </div>
+    </footer>
+        <!-- Local Offline Bootstrap JS Bundle -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
+
+

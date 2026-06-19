@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row align-items-center g-5">
+    <!-- Left Column: Business Pitch -->
+    <div class="col-md-6 text-center text-md-start">
+        <span class="badge bg-success mb-2 px-3 py-2 fs-6">100% Pure Vegetarian</span>
+        <h1 class="display-4 fw-bold text-dark mb-3">Welcome to <br><span class="text-success">Restaurant Shivapriya</span></h1>
+        <p class="lead text-muted mb-4">Experience the authentic, rich flavors of traditional Kerala-style culinary heritage right here in Kannur. Fresh ingredients, sacred tastes, and timeless hospitality.</p>
+        <div class="d-grid d-md-flex justify-content-md-start gap-3">
+            <a href="{% url 'booking:book_table' %}" class="btn btn-success btn-lg px-4 shadow-sm">Book a Table</a>
+            <a href="{% url 'menu:menu' %}" class="btn btn-outline-secondary btn-lg px-4">View Menu</a>
+        </div>
+    </div>
+    <!-- Right Column: Hero Graphic Visual Asset -->
+    <div class="col-md-6 text-center">
+        <img src="{% static 'images/shivapriya_hero.jpg' %}" class="img-fluid rounded-4 shadow-lg border border-5 border-white" alt="Shivapriya Restaurant Theme Visual" style="max-height: 500px; object-fit: cover;">
+    </div>
+</div>
+
+<!-- Highlight Cards Grid -->
+<div class="row mt-5 pt-5 text-center g-4">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4">
+            <div class="fs-1 text-success mb-2">🌿</div>
+            <h5 class="fw-bold">Pure Veg Kerala Style</h5>
+            <p class="text-muted mb-0">From crispy Appams to traditional multi-dish Sadya served on banana leaves.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4">
+            <div class="fs-1 text-success mb-2">📍</div>
+            <h5 class="fw-bold">Located in Kannur</h5>
+            <p class="text-muted mb-0">Easily accessible dining space optimized for families and massive celebrations.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4">
+            <div class="fs-1 text-success mb-2">📅</div>
+            <h5 class="fw-bold">Effortless Bookings</h5>
+            <p class="text-muted mb-0">Reserve premium seating online instantly through our automated reservation portal.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
